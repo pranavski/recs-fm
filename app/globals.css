@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #0a0a0a;
+  --color-paper: #f4efe4;
+  --color-paper-2: #ebe4d3;
+  --color-acid: #ffe500;
+  --color-hot: #ff2e63;
+  --color-electric: #2d6df6;
+  --color-mint: #7cf0bd;
+
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --shadow-brut: 6px 6px 0 var(--color-ink);
+  --shadow-brut-sm: 4px 4px 0 var(--color-ink);
+}
+
+@layer base {
+  html,
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-display);
+    font-feature-settings: "ss01", "ss02";
+  }
+
+  body {
+    background-image:
+      radial-gradient(var(--color-ink) 1px, transparent 1px);
+    background-size: 22px 22px;
+    background-position: 0 0;
+  }
+
+  ::selection {
+    background: var(--color-acid);
+    color: var(--color-ink);
+  }
+
+  h1,
+  h2,
+  h3 {
+    letter-spacing: -0.02em;
+    line-height: 0.95;
+    font-weight: 700;
+  }
+
+  h1 {
+    font-size: clamp(2.75rem, 7vw, 5.5rem);
+  }
+
+  h2 {
+    font-size: clamp(2rem, 4.5vw, 3.25rem);
+  }
+
+  .mono {
+    font-family: var(--font-mono);
+    letter-spacing: 0;
+  }
+}
+
+@utility brut-panel {
+  background: var(--color-paper);
+  border: 3px solid var(--color-ink);
+  box-shadow: var(--shadow-brut);
+}
+
+@utility brut-panel-tight {
+  background: var(--color-paper);
+  border: 3px solid var(--color-ink);
+  box-shadow: var(--shadow-brut-sm);
+}
+
+@utility brut-tile {
+  border: 3px solid var(--color-ink);
+  box-shadow: var(--shadow-brut-sm);
+  transition:
+    transform 120ms ease,
+    box-shadow 120ms ease;
+}
+
+@utility brut-tile-hover {
+  &:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 8px 8px 0 var(--color-ink);
+  }
+  &:active {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0 var(--color-ink);
+  }
+}
